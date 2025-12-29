@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="research-item">
+    <a href="{% url 'home' %}" style="display: inline-block; margin-bottom: 30px; color: #3b82f6;">← Back to Home</a>
+    
+    <h1 style="font-size: 3rem; margin-bottom: 20px;">{{ topic.title }}</h1>
+    
+    {% if topic.image_one %}
+        <img src="{{ topic.image_one.url }}" alt="Research Detail" style="width: 100%; border-radius: 15px; margin-bottom: 20px;">
+    {% endif %}
+    <p>{{ topic.desc_one }}</p>
+
+    {% if topic.image_two %}
+        <img src="{{ topic.image_two.url }}" alt="Research Detail 2" style="width: 100%; border-radius: 15px; margin: 30px 0 20px 0;">
+    {% endif %}
+    <p>{{ topic.desc_two }}</p>
+</div>
+{% endblock %}

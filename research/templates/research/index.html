@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="topic-list">
+    <div class="topic-card">
+        <div class="card-image-area">
+            <img src="{% static 'research/MINE.jpg' %}" onclick="openPopup(this.src)">
+        </div>
+        <div class="card-text-area">
+            <a href="{% url 'detail' %}">
+                <h2>The Research Heading</h2>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

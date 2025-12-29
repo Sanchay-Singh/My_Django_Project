@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="profile-container">
+    <h1 class="section-title">My Profile</h1>
+    
+    <div class="profile-card-box">
+        <div class="profile-pic-container">
+            <img src="{% static 'research/profile.jpg' %}" alt="Sanchay Singh">
+        </div>
+
+        <div class="profile-info">
+            <h2>Sanchay Singh</h2>
+            <p>CSE Student at Parul University</p>
+        </div>
+    </div>
+</section>
+
+<div class="topic-list">
+    <h2 class="section-title" style="text-align: center; margin-bottom: 40px;">My Research so far:</h2>
+    
+    {% for topic in topics %}
+    <div class="topic-card">
+        <div class="card-image-area">
+            {% if topic.main_image %}
+                <img src="{{ topic.main_image.url }}" alt="{{ topic.title }}" onclick="openPopup(this.src)">
+            {% endif %}
+        </div>
+
+        <div class="card-text-area">
+            <a href="{% url 'detail' topic.id %}" class="topic-link">
+                <h2>{{ topic.title }}</h2>
+            </a>
+            <p style="color: #888; margin-top: 10px;">Click the title to explore full research details.</p>
+        </div>
+    </div>
+    {% empty %}
+    <p style="text-align: center;">No research found. Add topics in the <a href="/admin">Admin panel</a>.</p>
+    {% endfor %}
+</div>
+
+<section class="submit-section">
+    <h2 style="color: #3b82f6;">Have research to share?</h2>
+    <p style="margin-bottom: 30px; color: #e0e0e0;">
+        I am always looking for new discoveries. Send me your findings and images 
+        to be featured on this laboratory site.
+    </p>
+    
+    <a href="mailto:sanchay@example.com?subject=Research Submission" class="btn-enter">
+       SUBMIT RESEARCH
+    </a>
+</section>
+{% endblock %}

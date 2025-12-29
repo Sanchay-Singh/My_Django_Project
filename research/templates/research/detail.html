@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="research-item">
+    <a href="{% url 'home' %}" style="margin-bottom: 20px; display: block; color: #3b82f6;">← Back to Home</a>
+    
+    <h1>{{ topic.title }}</h1>
+    
+    {% if topic.image_one %}
+        <img src="{{ topic.image_one.url }}" alt="Detailed View" style="width: 100%; border-radius: 15px;">
+    {% endif %}
+    
+    <p>{{ topic.desc_one }}</p>
+
+    {% if topic.image_two %}
+        <img src="{{ topic.image_two.url }}" alt="Second View" style="width: 100%; border-radius: 15px; margin-top: 20px;">
+    {% endif %}
+    
+    <p>{{ topic.desc_two }}</p>
+</div>
+{% endblock %}

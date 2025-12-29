@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="welcome-screen">
+    <div class="welcome-content">
+        <h1 class="giant-text">WELCOME TO<br>MY PROJECT</h1>
+        <div class="bottom-nav">
+            <a href="{% url 'home' %}" class="btn-enter">GO TO HOME</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
